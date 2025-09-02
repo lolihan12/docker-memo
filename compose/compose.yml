@@ -1,0 +1,6 @@
+services:
+  biz-server:
+    container_name: gunzSv
+    image : nginx
+    ports :
+      - 80:80

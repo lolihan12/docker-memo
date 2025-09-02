@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  gitlab:
+    image: 'gitlab/gitlab-ce:latest'
+    container_name: gitlab
+    restart: always
+    hostname: '192.168.30.15'
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://192.168.30.15:7777'
+        gitlab_rails['gitlab_shell_ssh_port'] = 8022
+        # Add any other gitlab.rb configuration here, each on its own line        
+      TZ: 'Asia/Seoul'
+    ports:
+      - '7777:7777'
+      - '443:443'
+      - '8022:22'
+    volumes:
+      - 'C:\Users\FS_USER\local_gitlab/config:/etc/gitlab'
+      - 'C:\Users\FS_USER\local_gitlab/logs:/var/log/gitlab'
+      - 'C:\Users\FS_USER\local_gitlab/data:/var/opt/gitlab'

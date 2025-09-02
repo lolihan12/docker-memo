@@ -1,0 +1,14 @@
+services:
+    mariadb:
+        image: mysql
+        container_name: biz_mysql
+        hostname: biz_mysql
+        restart: always
+        environment:
+            - MYSQL_ROOT_PASSWORD=admin
+            # - MARIADB_DATABASE=scarf_logx
+            # - TZ="Asia/Seoul"
+        volumes:
+          - ./mysq_data:/var/lib/mysql:Z
+        ports:
+          - 3306:3306
